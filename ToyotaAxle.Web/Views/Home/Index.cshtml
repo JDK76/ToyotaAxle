@@ -1,0 +1,21 @@
+﻿@model ToyotaAxle.Web.Models.SearchIndexViewModel
+@{
+    ViewData["Title"] = "Axle search";
+}
+<h1>Toyota Axle Search</h1>
+<p>Browse axle specifications by model, differential series, axle type, or stud pattern.</p>
+<p><a class="btn btn-primary" asp-controller="Axles" asp-action="Index">Show all axles</a></p>
+<div class="row g-4">
+    <div class="col-lg-3 col-md-6"><h2>Models</h2><ul class="list-group">
+        @foreach (var item in Model.Models) { <li class="list-group-item d-flex justify-content-between"><a asp-controller="Axles" asp-action="Index" asp-route-modelId="@item.Id">@item.Name</a><span>@item.Count</span></li> }
+    </ul></div>
+    <div class="col-lg-3 col-md-6"><h2>Differential series</h2><ul class="list-group">
+        @foreach (var item in Model.Series) { <li class="list-group-item d-flex justify-content-between"><a asp-controller="Axles" asp-action="Index" asp-route-seriesCode="@item.Code">@item.Name</a><span>@item.Count</span></li> }
+    </ul></div>
+    <div class="col-lg-3 col-md-6"><h2>Axle types</h2><ul class="list-group">
+        @foreach (var item in Model.AxleTypes) { <li class="list-group-item d-flex justify-content-between"><a asp-controller="Axles" asp-action="Index" asp-route-axleTypeId="@item.Id">@item.Name</a><span>@item.Count</span></li> }
+    </ul></div>
+    <div class="col-lg-3 col-md-6"><h2>Stud patterns</h2><ul class="list-group">
+        @foreach (var item in Model.StudPatterns) { <li class="list-group-item d-flex justify-content-between"><a asp-controller="Axles" asp-action="Index" asp-route-studPatternId="@item.Id">@item.Name</a><span>@item.Count</span></li> }
+    </ul></div>
+</div>

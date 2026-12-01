@@ -1,0 +1,46 @@
+@model ToyotaAxle.Web.Models.AxleListViewModel
+@{
+    ViewData["Title"] = "Axle list";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div><h1>Axle List</h1><p>@Model.FilterDescription · @Model.Axles.Count record(s)</p></div>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="btn btn-primary" asp-action="Edit">Create new axle</a>
+    }
+</div>
+@if (Model.Axles.Count == 0)
+{
+    <p>No records found for this filter. <a asp-action="Index">Show the complete list</a>.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead><tr><th>Model</th><th>Axle type</th><th>Differential details</th><th>Stud pattern</th><th>Width</th><th>Brakes</th>@if (User.Identity?.IsAuthenticated == true){<th>Edit</th>}</tr></thead>
+            <tbody>
+            @foreach (var axle in Model.Axles)
+            {
+                <tr>
+                    <td>@axle.ModelDescription - @axle.ModelCode</td>
+                    <td>@axle.AxleTypeDescription</td>
+                    <td>
+                    @foreach (var code in axle.Codes)
+                    {
+                        <div>@code.Code: @code.CwDiameter @code.Units, @code.Ratio:1, @code.PinionCount pinions, @code.LsdTypeDescription</div>
+                    }
+                    </td>
+                    <td>@axle.StudPatternDescription</td>
+                    <td>@(axle.AxleTypeId != 1 ? "N/A" : axle.Width == 0 ? "unknown" : $"{axle.Width}mm")</td>
+                    <td>@axle.BrakeTypeDescription@if (!string.IsNullOrWhiteSpace(axle.CaliperInfo)){<text>, @axle.CaliperInfo</text>}</td>
+                    @if (User.Identity?.IsAuthenticated == true){<td><a asp-action="Edit" asp-route-id="@axle.AxleId">Edit</a></td>}
+                </tr>
+                @if (!string.IsNullOrWhiteSpace(axle.Comments))
+                {
+                    <tr><td colspan="7"><strong>Comments: </strong><span class="comments">@axle.Comments</span></td></tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+}
